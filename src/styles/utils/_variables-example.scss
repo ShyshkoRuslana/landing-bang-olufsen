@@ -1,247 +1,108 @@
-// Palette
-$color-shade-amount: 15%;
-$color-trans-amount: 0.5;
+// ==========================================
+// 1. SCSS-змінні (Design Tokens)
+// ==========================================
 
-$color-black: #242222;
-$color-gray-darker: #2d2d2d;
-$color-gray-dark: #7c7575;
-$color-gray: #999;
-$color-gray-light: #e6e6e6;
-$color-gray-lighter: #fafafa;
-$color-white: #fff;
-$black: $color-black;
-$white: $color-white;
+// Кольори
+$c-white: #ffffff;
+$c-black: #1b2129;
+$c-dark-grey: #292929;
+$c-grey-text: #7e7e83;
+$c-grey-bg: #f9f9f9;
+$c-grey-border: #d5d7de;
+$c-beige-bg: #fcfaef;
+$c-accent: #f98921;
 
-$color-primary-darker: #2d2d2d;
-$color-primary-dark: #7c7575;
-$color-primary: #999;
-$color-primary-light: #e6e6e6;
-$color-primary-lighter: #fafafa;
+// Типографіка
+$font-main: 'Manrope', sans-serif;
 
-$color-secondary: blue;
-$color-secondary-dark: darken($color-secondary, $color-shade-amount);
-$color-secondary-light: lighten($color-secondary, $color-shade-amount);
-$color-secondary-trans: transparentize($color-secondary, $color-trans-amount);
+$fw-regular: 400;
+$fw-bold: 700;
 
-$color-success: #6acb00;
-$color-error: #ed1a3b;
-$color-warning: #ffb11f;
+$fs-base: 16px;
+$lh-base: 1.4; // 140% (або 22.4px)
+
+// Брейкпоінти
+$bp-tablet: 744px;
+$bp-desktop: 1260px;
+
+// Сітка та відступи
+$container-max-width: 1020px;
+$padding-mobile: 20px;
+$padding-tablet: 72px;
+$padding-desktop: 120px;
+
+$grid-cols-mobile: 2;
+$grid-cols-tablet: 6;
+$grid-cols-desktop: 12;
+
+$grid-gap-mobile: 20px;
+$grid-gap-desktop: 24px;
+
+// Радіуси та анімації
+$radius-md: 8px;
+$transition-speed: 0.3s;
+$transition-timing: ease;
 
 
-// Bootstrap reboot
-$enable-hover-media-query: false;
+// ==========================================
+// 2. SCSS Map-и (словники для циклів та зручного доступу)
+// ==========================================
 
-$headings-margin-bottom: 8px;
-$font-family-base: 'proxima-nova', Arial, sans-serif;
-$font-family-secondary: 'proxima-nova-extra-condensed', Arial, sans-serif;
-$font-size-base: 16px; // Pixel value used to responsively scale all typography. Applied to the `<html>` element.
-$font-weight-base: normal;
-$line-height-base: $font-size-base;
-$dt-font-weight: $font-weight-base;
-
-$body-color: $color-black;
-$body-bg: $color-white;
-$text-muted: $color-gray-light;
-
-$link-color: $color-secondary;
-$link-decoration: none;
-$link-hover-color: $link-color;
-$link-hover-decoration: underline;
-
-$table-cell-padding: 0;
-$paragraph-margin-bottom: 0;
-
-// Breakpoints
-$grid-breakpoints: (
-  xs: 0,
-  sm: 544px,
-  md: 768px,
-  lg: 992px,
-  xl: 1200px,
-  xxl: 1600px
+$colors: (
+        'white': $c-white,
+        'black': $c-black,
+        'dark-grey': $c-dark-grey,
+        'grey-text': $c-grey-text,
+        'grey-bg': $c-grey-bg,
+        'grey-border': $c-grey-border,
+        'beige-bg': $c-beige-bg,
+        'accent': $c-accent,
 );
 
-// Grid
-$grid-columns: 12;
-$grid-fluid: false;
-$grid-gutter-widths: (
-  down sm: 40px,
-  up md: 30px,
+$breakpoints: (
+        'tablet': $bp-tablet,
+        'desktop': $bp-desktop,
 );
 
-$container-max-widths: (
-  sm: 540px,
-  md: 720px,
-  lg: 960px,
-  xl: 1140px
-);
-
-// Positioning
-$z-indexes: (
-  'modal',
-  'intercom',
-  'tooltip',
-  'body',
-);
-
-// Spacing
-$spacing-sizes: (
-  0: 0,
-  1: 15px,
-  2: 30px,
-  3: 50px,
-  4: 90px,
-  5: 120px,
-  6: 180px,
-  7: 200px,
-  8: 300px,
-);
-$spacing-important: false;
-
-// Typography
-$typography: (
-  base: (
-    base: (
-      font-family: $font-family-base,
-      font-size: $font-size-base,
-      font-weight: 400,
-      line-height: 30px,
-    )
-  ),
-  sm: (
-    base: (
-      font-family: $font-family-base,
-      font-size: 16px,
-      font-weight: 300,
-      line-height: 36px,
-    ),
-  ),
-  xs: (
-    base: (
-      font-family: $font-family-base,
-      font-size: 12px,
-      font-weight: 400,
-      line-height: 24px,
-    ),
-  ),
-  h1: (
-    base: (
-      font-family: $font-family-secondary,
-      font-size: 80px,
-      font-weight: 500,
-      line-height: 80px,
-      text-transform: uppercase,
-    ),
-    lg: (
-      font-size: 60px,
-      line-height: 60px,
-    ),
-    sm: (
-      font-size: 40px,
-      line-height: 40px,
-    ),
-  ),
-  h2: (
-    base: (
-      font-family: $font-family-secondary,
-      font-size: 50px,
-      line-height: 55px,
-      font-weight: 300,
-      text-transform: uppercase,
-    ),
-    md: (
-      font-size: 40px,
-      line-height: 44px,
-    )
-  ),
-  h3: (
-    base: (
-      font-family: $font-family-secondary,
-      font-size: 46px,
-      line-height: 50px,
-      font-weight: 500,
-      text-transform: uppercase,
-    ),
-    lg: (
-      font-size: 40px,
-      line-height: 44px,
-    ),
-    md: (
-      font-size: 30px,
-      line-height: 33px,
-    )
-  ),
-  h4: (
-    base: (
-      font-family: $font-family-secondary,
-      font-size: 36px,
-      line-height: 40px,
-      font-weight: 500,
-      letter-spacing: 1px,
-      text-transform: uppercase,
-    ),
-    md: (
-      font-size: 30px,
-      line-height: 33px,
-    )
-  ),
-  h5: (
-    base: (
-      font-family: $font-family-base,
-      font-size: 14px,
-      font-weight: 700,
-      line-height: 38px,
-      letter-spacing: 2px,
-      text-transform: uppercase,
-    ),
-    sm: (
-      font-size: 11px,
-      line-height: 30px,
-    )
-  ),
-  h6: (
-    base: (
-      font-family: $font-family-base,
-      font-size: 24px,
-      font-weight: 300,
-      line-height: 42px,
-    ),
-  ),
-  btn: (
-    base: (
-      font-family: $font-family-secondary,
-      font-size: 18px,
-      font-weight: 500,
-      letter-spacing: 2px,
-      text-transform: uppercase
-    ),
-    sm: (
-      font-family: $font-family-base,
-      font-size: 14px,
-      font-weight: 700,
-      letter-spacing: 1px,
-      text-transform: uppercase
-    ),
-  ),
-  nav: (
-    base: (
-      font-family: $font-family-secondary,
-      font-size: 20px,
-      font-weight: 500,
-    ),
-  ),
+$spacings: (
+        'xs': 8px,
+        'sm': 16px,
+        'md': 24px,
+        'lg': 48px,
+        'xl': 64px,
+        'xxl': 120px,
 );
 
 
-// Buttons
-$enable-rounded: true;
-$btn-focus-width: 2px;
-$enable-shadows: false;
-$btn-active-box-shadow: inset 0 3px 5px rgba($black, .125);
-$btn-box-shadow: inset 0 1px 0 rgba($white, .15), 0 1px 1px rgba($black, .075);
+// ==========================================
+// 3. CSS Custom Properties (:root)
+// ==========================================
 
-// Gradients
-$enable-gradients:false;
+:root {
+  // Кольори
+  --color-bg: #{$c-white};
+  --color-bg-secondary: #{$c-beige-bg};
+  --color-bg-input: #{$c-grey-bg};
+  --color-text-primary: #{$c-black};
+  --color-text-secondary: #{$c-grey-text};
+  --color-accent: #{$c-accent};
+  --color-border: #{$c-grey-border};
 
-// Border radius
-$border-radius: 5px;
+  // Шрифти
+  --font-main: #{$font-main};
+  --fs-body: #{$fs-base};
+  --lh-body: #{$lh-base};
+
+  // Відступи та радіуси
+  --container-padding: #{$padding-mobile};
+  --border-radius: #{$radius-md};
+  --transition: #{$transition-speed} #{$transition-timing};
+
+  @media (min-width: #{$bp-tablet}) {
+    --container-padding: #{$padding-tablet};
+  }
+
+  @media (min-width: #{$bp-desktop}) {
+    --container-padding: #{$padding-desktop};
+  }
+}
