@@ -10,6 +10,7 @@
     padding-bottom: 120px;
     margin-top: 0;
   }
+
   @include mq('desktop') {
     padding-top: 15px; // Вирівнює заголовок Sound. Vision. It's your pick. по висоті білого макета
   }
@@ -110,7 +111,7 @@
     }
 
     &[src*="category-speakers-3"] {
-      transform: translate(0px, 1px) scale(1.6);
+      transform: translate(0, 1px) scale(1.6);
 
       @include mq('tablet') {
         transform: scale(1);
@@ -126,7 +127,7 @@
     }
 
     &[src*="category-speakers-5"] {
-      transform: translate(-2px, 0px) scale(1.7);
+      transform: translate(-2px, 0) scale(1.7);
 
       @include mq('tablet') {
         transform: scale(1);
@@ -134,7 +135,7 @@
     }
 
     &[src*="category-speakers-6"] {
-      transform: translate(0px, 0px) scale(1.57);
+      transform: translate(0, 0) scale(1.57);
 
       @include mq('tablet') {
         transform: scale(1);
