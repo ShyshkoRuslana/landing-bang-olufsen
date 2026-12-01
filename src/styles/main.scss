@@ -1,0 +1,17 @@
+// 1. Abstracts (змінні, функції, міксини — не генерують CSS)
+@use 'abstracts' as *;
+
+// 2. Theme (CSS custom properties :root)
+@use 'theme';
+
+// 3. Base (reset, html, body, типографіка — лише селектори тегів, жодного класу)
+@use 'base';
+
+// 4. Layout (великі сіткові області: .l-container, .l-grid, .l-header, .l-footer)
+@use 'layout';
+
+// 5. Modules (окремі BEM-блоки: button, product-card, category, hero, nav...)
+@use 'modules';
+
+// 6. State (глобальні стани: .is-open, .is-hidden, .is-active)
+@use 'state';

@@ -1,5 +1,5 @@
 // Кольори
-$c-white: #ffffff;
+$c-white: #fff;
 $c-black: #1b2129;       // Основний темний текст та фон кнопок
 $c-dark-grey: #292929;   // Додатковий темний акцент
 $c-grey-text: #7e7e83;   // Вторинний текст / лейбли контактів
@@ -28,9 +28,11 @@ $transition-duration: 0.3s;
 
 // CSS Custom Properties (для зручного використання)
 :root {
-  --color-bg: #{$c-white};
-  --color-text-main: #{$c-black};
-  --color-text-secondary: #{$c-grey-text};
-  --color-accent: #{$c-accent};
-  --font-family-base: #{$font-main};
+  --color-bg-main: #fff;
+  --color-bg-alt: #fcfaef;
+  --color-text-main: #1b2129;
+  --color-text-secondary: #9393a3;
+  --color-accent: #f98921;
+  --color-input-bg: #f9f9f9;
+  --font-main: 'Manrope', sans-serif;
 }

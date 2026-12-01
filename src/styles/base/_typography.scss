@@ -1,0 +1,7 @@
+@use '../abstracts' as *;
+
+html {
+  font-family: $font-main;
+  color: $color-text-main;
+  scroll-behavior: smooth;
+}

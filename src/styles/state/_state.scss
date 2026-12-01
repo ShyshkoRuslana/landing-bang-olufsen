@@ -1,0 +1,12 @@
+.is-hidden {
+  display: none;
+}
+
+.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.has-scroll-lock {
+  overflow: hidden;
+}

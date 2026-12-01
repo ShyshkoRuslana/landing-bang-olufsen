@@ -1,0 +1,9 @@
+@use '../abstracts' as *;
+
+.l-footer {
+  padding-bottom: 64px;
+
+  @media (min-width: $bp-tablet) {
+    padding-bottom: 120px;
+  }
+}

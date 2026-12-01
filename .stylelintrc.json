@@ -1,0 +1,14 @@
+{
+  "extends": ["stylelint-config-standard-scss"],
+  "rules": {
+    "selector-class-pattern": [
+      "^(l-[a-z0-9]+(-[a-z0-9]+)*|(is|has)-[a-z0-9]+(-[a-z0-9]+)*|[a-z0-9]+(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?)$",
+      {
+        "message": "Клас має відповідати BEM або SMACSS префіксам (l-, is-, has-)"
+      }
+    ],
+    "selector-max-id": 0,
+    "max-nesting-depth": 3,
+    "declaration-no-important": true
+  }
+}
