@@ -1,11 +1,32 @@
+// _contacts.scss
 @use '../abstracts' as *;
 
 .contacts {
+  padding-block: 64px;
+
+  @include mq('tablet') {
+    padding-block: 120px;
+  }
+
+  &__title {
+    margin-bottom: 48px;
+
+    @include mq('tablet') {
+      margin-bottom: 56px;
+    }
+  }
+
   &__form {
     grid-column: 1 / -1;
+    margin-bottom: 48px;
+
+    @include mq('tablet') {
+      margin-bottom: 80px;
+    }
 
     @include mq('desktop') {
       grid-column: 1 / 6;
+      margin-bottom: 0;
     }
   }
 

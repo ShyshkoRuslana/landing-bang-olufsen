@@ -1,4 +1,98 @@
+@use '../abstracts' as *;
+
 .l-header {
-  position: relative;
-  z-index: 10;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding-block: 24px;
+
+  @include mq('tablet') {
+    padding-block: 36px;
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    @include mq('tablet') {
+      gap: 32px;
+    }
+  }
+}
+
+.phone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+
+  &__number {
+    display: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    opacity: 0;
+    transform: translateX(8px);
+    transition:
+            opacity $transition-duration ease,
+            transform $transition-duration ease;
+
+    @include mq('desktop') {
+      display: inline-block;
+    }
+  }
+
+  &:hover &__number,
+  &:focus-visible &__number {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.burger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+
+  &__icon--hover,
+  &__icon--close {
+    display: none;
+  }
+
+  &:hover &__icon--default {
+    display: none;
+  }
+
+  &:hover &__icon--hover {
+    display: block;
+  }
+}
+
+.logo {
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: $c-black;
+  user-select: none;
+
+  @include mq('tablet') {
+    font-size: 20px;
+  }
 }

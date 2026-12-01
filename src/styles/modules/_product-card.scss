@@ -1,15 +1,45 @@
 @use '../abstracts' as *;
 
-.recommended {
-  &__item {
-    grid-column: 1 / -1;
+.product-card {
+  display: flex;
+  flex-direction: column;
 
-    @include mq('tablet') {
-      grid-column: 2 / 6; // 4 колонки по центру (зміщення на 1)
-    }
+  &__media {
+    margin-bottom: 24px;
+    overflow: hidden;
+    background-color: $c-grey-bg;
+    border-radius: 4px;
+    aspect-ratio: 1 / 1;
+  }
 
-    @include mq('desktop') {
-      grid-column: span 4; // 3 картки в ряд по 4 колонки
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-duration ease;
+
+    &:hover {
+      transform: scale(1.03);
     }
+  }
+
+  &__title {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  &__desc {
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  &__price {
+    margin: auto 0 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
   }
 }

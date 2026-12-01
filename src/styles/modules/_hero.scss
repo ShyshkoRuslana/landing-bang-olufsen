@@ -1,5 +1,44 @@
+// src/styles/modules/_hero.scss
 @use '../abstracts' as *;
 
 .hero {
-  // TODO: add styles
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 480px; // Мобільний: FILL HEIGHT
+  padding-bottom: 40px;
+  color: $c-white;
+  overflow: hidden;
+
+  @include mq('tablet') {
+    height: 720px; // Планшет: FILL HEIGHT
+    padding-bottom: 64px;
+  }
+
+  @include mq('desktop') {
+    height: auto;
+    aspect-ratio: 1260 / 720; // Десктоп: FILL WIDTH — зберігає точні пропорції фото на будь-якій ширині (1260px..1920px+)
+    max-height: 100vh;
+  }
+
+  &__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    // Для mobile/tablet кадр зсунутий так, щоб колонка була в центрі кадру (підбери відсоток 45% - 65%)
+    object-position: 55% center;
+
+    @include mq('desktop') {
+      // На десктопі центруємо по вертикалі та горизонталі
+      object-position: center center;
+    }
+  }
 }

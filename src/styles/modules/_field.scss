@@ -1,5 +1,44 @@
 @use '../abstracts' as *;
 
 .field {
-  // TODO: add styles
+  margin-bottom: 16px;
+
+  &__input {
+    width: 100%;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    color: $c-black;
+    background-color: $c-grey-bg;
+    border: 1px solid transparent;
+    border-radius: $border-radius-input;
+    transition: border-color $transition-duration ease;
+
+    &::placeholder {
+      color: $c-grey-text;
+    }
+
+    &:hover {
+      border-color: $c-grey-border;
+    }
+
+    &:not(:placeholder-shown) {
+      border-color: $c-black;
+    }
+
+    &:focus-visible {
+      border-color: $c-accent;
+      outline: none;
+    }
+
+    &:user-invalid {
+      border-color: #eb5757;
+    }
+
+    &--textarea {
+      min-height: 148px;
+      resize: vertical;
+    }
+  }
 }

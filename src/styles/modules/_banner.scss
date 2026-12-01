@@ -1,0 +1,31 @@
+
+@use '../abstracts' as *;
+
+.banner {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+
+  @include mq('tablet') {
+    height: 400px;
+  }
+
+  @include mq('desktop') {
+    height: 460px;
+  }
+
+  &__media {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center center;
+  }
+}

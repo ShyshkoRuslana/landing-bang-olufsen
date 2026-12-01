@@ -1,66 +1,221 @@
 extends ../layouts/main.pug
+
 block content
-    //- 1. Повноширинний Hero (поза .l-container)
+    header.l-header
+        .l-container.l-header__inner
+            span.logo Bang & Olufsen
+
+            .l-header__actions
+                a.phone-link(href="tel:+123455555555", aria-label="Call +1 234 5555-55-55")
+                    span.phone-link__number +1 234 5555-55-55
+                    span.icon.phone-link__icon(aria-hidden="true")
+                        include ../assets/icons/icon-phone-call.svg
+
+                a.burger-btn(href="#menu", aria-label="Open navigation menu")
+                    span.icon.burger-btn__icon--default(aria-hidden="true")
+                        include ../assets/icons/icon-burger-menu.svg
+                    span.icon.burger-btn__icon--hover(aria-hidden="true")
+                        include ../assets/icons/icon-burger-menu-hover.svg
+
+    aside#menu.menu(aria-label="Main navigation")
+        .l-container.menu__inner
+            .menu__top
+                span.logo Bang & Olufsen
+
+                a.menu__close(href="#", aria-label="Close navigation menu")
+                    span.icon(aria-hidden="true")
+                        include ../assets/icons/icon-close.svg
+
+            nav.nav.menu__nav
+                ul.nav__list
+                    li.nav__item
+                        a.nav__link(href="#recommended") Recommended
+                    li.nav__item
+                        a.nav__link(href="#categories") Categories
+                    li.nav__item
+                        a.nav__link(href="#about") About Us
+                    li.nav__item
+                        a.nav__link(href="#contacts") Contact Us
+
+            .menu__contacts
+                a.menu__phone(href="tel:+123455555555") +1 234 5555-55-55
+                a.menu__call-action(href="tel:+123455555555") Call to order
+
     section.hero
-        .l-container
-            .hero__content
-                h1.hero__title Bring the world closer
+        picture.hero__media
+            img.hero__img(
+                src="/src/assets/images/raw/hero-bg.png",
+                alt="Bang & Olufsen audio system in modern interior"
+            )
+        .l-container.hero__container
+            h1.hero__title Bring the world closer
 
     main.main
-        //- 2. Recommended (3 картки)
         section.recommended#recommended
             .l-container
                 h2.section-title.recommended__title Recommended
                 .l-grid
                     article.product-card.recommended__item
-                        //- Контент картки 1
-                    article.product-card.recommended__item
-                        //- Контент картки 2
-                    article.product-card.recommended__item
-                        //- Контент картки 3
+                        .product-card__media
+                            picture
+                                img.product-card__img(
+                                    src="/src/assets/images/raw/product-1.png",
+                                    alt="Beosound A5",
+                                    loading="lazy"
+                                )
+                        h3.product-card__title Beosound A5
+                        p.product-card__desc Portable speaker with room-filling sound and bespoke craftsmanship.
+                        p.product-card__price $ 1,299.00
 
-        //- 3. Categories (асиметрична галерея 8+4 / 4+8)
+                    article.product-card.recommended__item
+                        .product-card__media
+                            picture
+                                img.product-card__img(
+                                    src="/src/assets/images/raw/product-2.png",
+                                    alt="Beoplay HX",
+                                    loading="lazy"
+                                )
+                        h3.product-card__title Beoplay HX
+                        p.product-card__desc Comfortable over-ear headphones with adaptive active noise cancellation.
+                        p.product-card__price $ 499.00
+
+                    article.product-card.recommended__item
+                        .product-card__media
+                            picture
+                                img.product-card__img(
+                                    src="/src/assets/images/raw/product-3.png",
+                                    alt="Beosound Theatre",
+                                    loading="lazy"
+                                )
+                        h3.product-card__title Beosound Theatre
+                        p.product-card__desc Four patent-pending acoustic innovations in one sleek soundbar.
+                        p.product-card__price $ 3,199.00
+
         section.categories#categories
             .l-container
                 h2.section-title.categories__title Sound. Vision. It’s your pick.
 
-                article.category.category--wide.categories__item
+                article.category.categories__item
                     .l-grid
-                        .category__photo.category__photo--wide
-                        .category__photo.category__photo--narrow
+                        .category__photo
+                            picture
+                                img.category__img(
+                                    src="/src/assets/images/raw/category-speakers-1.png",
+                                    alt="Portable speakers — view 1",
+                                    loading="lazy"
+                                )
+                        .category__photo
+                            picture
+                                img.category__img(
+                                    src="/src/assets/images/raw/category-speakers-2.png",
+                                    alt="Portable speakers — view 2",
+                                    loading="lazy"
+                                )
                     h3.category__title Portable speakers
 
-                article.category.category--narrow.categories__item
+                article.category.categories__item
                     .l-grid
-                        .category__photo.category__photo--narrow
-                        .category__photo.category__photo--wide
+                        .category__photo
+                            picture
+                                img.category__img(
+                                    src="/src/assets/images/raw/category-speakers-3.png",
+                                    alt="Earphones — view 1",
+                                    loading="lazy"
+                                )
+                        .category__photo
+                            picture
+                                img.category__img(
+                                    src="/src/assets/images/raw/category-speakers-4.png",
+                                    alt="Earphones — view 2",
+                                    loading="lazy"
+                                )
                     h3.category__title Earphones
 
-                article.category.category--wide.categories__item
+                article.category.categories__item
                     .l-grid
-                        .category__photo.category__photo--wide
-                        .category__photo.category__photo--narrow
+                        .category__photo
+                            picture
+                                img.category__img(
+                                    src="/src/assets/images/raw/category-speakers-5.png",
+                                    alt="Smart Home — view 1",
+                                    loading="lazy"
+                                )
+                        .category__photo
+                            picture
+                                img.category__img(
+                                    src="/src/assets/images/raw/category-speakers-6.png",
+                                    alt="Smart Home — view 2",
+                                    loading="lazy"
+                                )
                     h3.category__title Smart Home
 
                 .categories__action
                     a.button(href="#") View all
 
-        //- 4. Повноширинний банер перед About (поза .l-container)
         .banner
+            picture.banner__media
+                img.banner__img(
+                    src="/src/assets/images/raw/Image-11.png",
+                    alt="Bang & Olufsen classic turntable and speakers",
+                    loading="lazy"
+                )
 
-        //- 5. Timeless / About (2 колонки тексту)
         section.about#about
             .l-container
                 .l-grid
                     h2.section-title.about__title Timeless, for 50 years and counting
-                    p.about__text Bang & Olufsen is expanding its Recreated Classics Program with the launch of Beosound 9000c...
+                    p.about__text
+                        | Bang & Olufsen is expanding its Recreated Classics Program with the launch of Beosound 9000c, a fully restored and reimagined version of our iconic six-CD changer from the 1990s. The launch follows the debut of Beogram 4000c in 2020, highlighting our commitment to creating products that stand the test of time.
 
-        //- 6. Contact us (форма + контакти)
         section.contacts#contacts
             .l-container
                 h2.section-title.contacts__title Contact us
                 .l-grid
-                    form.contacts__form
-                        //- поля форми
+                    form.contacts__form(action="#", method="post")
+                        .field
+                            label.u-visually-hidden(for="contact-name") Name
+                            input#contact-name.field__input(
+                                type="text",
+                                name="name",
+                                placeholder="Name",
+                                autocomplete="name",
+                                required
+                            )
+                        .field
+                            label.u-visually-hidden(for="contact-email") Email
+                            input#contact-email.field__input(
+                                type="email",
+                                name="email",
+                                placeholder="Email",
+                                autocomplete="email",
+                                required
+                            )
+                        .field
+                            label.u-visually-hidden(for="contact-message") Message
+                            textarea#contact-message.field__input.field__input--textarea(
+                                name="message",
+                                placeholder="Message",
+                                rows="4",
+                                required
+                            )
+                        button.button.button--full(type="submit") Send
+
                     .contact-info.contacts__info
-                        //- телефон, email, адреса
+                        .contact-info__item
+                            span.contact-info__label Phone
+                            a.contact-info__value(href="tel:+123455555555") +1 234 5555-55-55
+                        .contact-info__item
+                            span.contact-info__label Email
+                            a.contact-info__value(href="mailto:hello@bang-olufsen.com") hello@bang-olufsen.com
+                        .contact-info__item
+                            span.contact-info__label Address
+                            a.contact-info__value(
+                                href="https://maps.google.com/?q=400+first+ave.+suite+700+Minneapolis,+MN+55401",
+                                target="_blank",
+                                rel="noopener noreferrer"
+                            )
+                                | 400 first ave.
+                                br
+                                | suite 700
+                                br
+                                | Minneapolis, MN 55401

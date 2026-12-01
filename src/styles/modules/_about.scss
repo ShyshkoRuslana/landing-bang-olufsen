@@ -1,11 +1,20 @@
 @use '../abstracts' as *;
 
 .about {
+  padding-block: 64px;
+  background-color: $c-beige-bg;
+
+  @include mq('tablet') {
+    padding-block: 120px;
+  }
+
   &__title {
     grid-column: 1 / -1;
+    margin-bottom: 24px;
 
     @include mq('tablet') {
       grid-column: 1 / 4;
+      margin-bottom: 0;
     }
 
     @include mq('desktop') {
@@ -15,6 +24,9 @@
 
   &__text {
     grid-column: 1 / -1;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
 
     @include mq('tablet') {
       grid-column: 4 / 7;

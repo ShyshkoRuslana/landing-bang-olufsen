@@ -1,8 +1,41 @@
-doctype html
-html(lang="en")
-    head
-        meta(charset="UTF-8")
-        meta(name="viewport", content="width=device-width, initial-scale=1.0")
-        title Bang & Olufsen
-    body
-        block content
+input#menu-toggle.menu-toggle.u-visually-hidden(type="checkbox")
+
+header.l-header
+    .l-container.l-header__inner
+        a.logo(href="#", aria-label="Bang & Olufsen home")
+            svg.logo__img(width="130", height="24")
+                use(href="/src/assets/icons/sprite.svg#logo")
+
+        .l-header__actions
+            a.phone-link(href="tel:+123455555555", aria-label="Call +1 234 5555-55-55")
+                span.phone-link__number +1 234 5555-55-55
+                svg.icon(width="24", height="24", aria-hidden="true")
+                    use(href="/src/assets/icons/sprite.svg#phone")
+
+            label.burger-btn(
+                for="menu-toggle",
+                tabindex="0",
+                role="button",
+                aria-label="Toggle navigation menu"
+            )
+                svg.icon.burger-btn__icon--open(width="24", height="24", aria-hidden="true")
+                    use(href="/src/assets/icons/sprite.svg#burger")
+                svg.icon.burger-btn__icon--close(width="24", height="24", aria-hidden="true")
+                    use(href="/src/assets/icons/sprite.svg#close")
+
+aside.menu(aria-label="Mobile and desktop navigation")
+    .l-container.menu__inner
+        nav.nav.menu__nav
+            ul.nav__list
+                li.nav__item
+                    a.nav__link(href="#recommended") Recommended
+                li.nav__item
+                    a.nav__link(href="#categories") Categories
+                li.nav__item
+                    a.nav__link(href="#about") About Us
+                li.nav__item
+                    a.nav__link(href="#contacts") Contact Us
+
+        .menu__contacts
+            a.menu__phone(href="tel:+123455555555") +1 234 5555-55-55
+            a.menu__call-action(href="tel:+123455555555") Call to order
