@@ -1,16 +1,16 @@
 @use '../abstracts' as *;
 
 .l-container {
-  width: 100%;
+  box-sizing: content-box;
   max-width: $container-max-width;
   margin-inline: auto;
   padding-inline: $padding-mobile;
 
-  @media (min-width: $bp-tablet) {
+  @include mq('tablet') {
     padding-inline: $padding-tablet;
   }
 
-  @media (min-width: $bp-desktop) {
+  @include mq('desktop') {
     padding-inline: $padding-desktop;
   }
 }

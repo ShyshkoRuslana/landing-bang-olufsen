@@ -1,13 +1,26 @@
 @use 'variables' as *;
+@use 'sass:map';
 
 @mixin on-tablet {
-  @media (min-width: $bp-tablet) {
+  @include mq('tablet') {
     @content;
   }
 }
 
 @mixin on-desktop {
-  @media (min-width: $bp-desktop) {
+  @include mq('desktop') {
     @content;
+  }
+}
+
+@mixin mq($bp) {
+  $width: map.get($breakpoints, $bp);
+
+  @if $width {
+    @media (min-width: $width) {
+      @content;
+    }
+  } @else {
+    @error "Брейкпоінт '#{$bp}' не знайдено у мапі $breakpoints.";
   }
 }

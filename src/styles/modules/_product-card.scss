@@ -1,5 +1,15 @@
 @use '../abstracts' as *;
 
-.product-card {
-  // TODO: add styles
+.recommended {
+  &__item {
+    grid-column: 1 / -1;
+
+    @include mq('tablet') {
+      grid-column: 2 / 6; // 4 колонки по центру (зміщення на 1)
+    }
+
+    @include mq('desktop') {
+      grid-column: span 4; // 3 картки в ряд по 4 колонки
+    }
+  }
 }

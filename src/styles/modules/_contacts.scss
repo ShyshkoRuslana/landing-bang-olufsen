@@ -1,5 +1,19 @@
 @use '../abstracts' as *;
 
 .contacts {
-  // TODO: add styles
+  &__form {
+    grid-column: 1 / -1;
+
+    @include mq('desktop') {
+      grid-column: 1 / 6;
+    }
+  }
+
+  &__info {
+    grid-column: 1 / -1;
+
+    @include mq('desktop') {
+      grid-column: 7 / 13;
+    }
+  }
 }

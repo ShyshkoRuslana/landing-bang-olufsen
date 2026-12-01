@@ -1,38 +1,34 @@
 // Кольори
 $c-white: #fff;
-$c-black: #1b2129;       // Основний темний текст та фон кнопок
-$c-dark-grey: #292929;   // Додатковий темний акцент
-$c-grey-text: #7e7e83;   // Вторинний текст / лейбли контактів
-$c-grey-bg: #f9f9f9;     // Фон полів вводу (input / textarea)
-$c-grey-border: #d5d7de; // Рамка полів при hover
-$c-beige-bg: #fcfaef;    // Світло-бежевий фон секції "Timeless..."
-$c-accent: #f98921;      // Помаранчевий акцент (кнопка View all, ховери)
+$c-black: #1b2129;
+$c-dark-grey: #292929;
+$c-grey-text: #7e7e83;
+$c-grey-bg: #f9f9f9;
+$c-grey-border: #d5d7de;
+$c-beige-bg: #fcfaef;
+$c-accent: #f98921;
 
 // Шрифти
 $font-main: 'Manrope', sans-serif;
 
-// Брейкпоінти (видно з назв фреймів у макеті: Mobile ~320px, Tablet 744px, Desktop 1260px)
-$tablet-min-width: 744px;
-$desktop-min-width: 1260px;
+// Брейкпоінти
+$breakpoints: (
+        'tablet': 744px,
+        'desktop': 1260px,
+);
 
 // Сітка та відступи
-$container-padding-mobile: 20px;
-$container-padding-tablet: 72px;
-$container-padding-desktop: 120px;
-$container-max-width: 1020px; // 1260px - 2 * 120px
+$container-max-width: 1020px;
+$padding-mobile: 20px;
+$padding-tablet: 72px;
+$padding-desktop: 120px;
+$grid-cols-mobile: 2;
+$grid-cols-tablet: 6;
+$grid-cols-desktop: 12;
+$grid-gap-mobile: 20px;
+$grid-gap-desktop: 24px;
 
 // Інше
 $border-radius-btn: 8px;
 $border-radius-input: 8px;
 $transition-duration: 0.3s;
-
-// CSS Custom Properties (для зручного використання)
-:root {
-  --color-bg-main: #fff;
-  --color-bg-alt: #fcfaef;
-  --color-text-main: #1b2129;
-  --color-text-secondary: #9393a3;
-  --color-accent: #f98921;
-  --color-input-bg: #f9f9f9;
-  --font-main: 'Manrope', sans-serif;
-}

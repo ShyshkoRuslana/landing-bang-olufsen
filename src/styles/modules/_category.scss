@@ -1,5 +1,29 @@
 @use '../abstracts' as *;
 
 .category {
-  // TODO: add styles
+  &__photo {
+    &--wide {
+      grid-column: span 1;
+
+      @include mq('tablet') {
+        grid-column: span 4;
+      }
+
+      @include mq('desktop') {
+        grid-column: span 8;
+      }
+    }
+
+    &--narrow {
+      grid-column: span 1;
+
+      @include mq('tablet') {
+        grid-column: span 2;
+      }
+
+      @include mq('desktop') {
+        grid-column: span 4;
+      }
+    }
+  }
 }

@@ -1,0 +1,66 @@
+extends ../layouts/main.pug
+block content
+    //- 1. Повноширинний Hero (поза .l-container)
+    section.hero
+        .l-container
+            .hero__content
+                h1.hero__title Bring the world closer
+
+    main.main
+        //- 2. Recommended (3 картки)
+        section.recommended#recommended
+            .l-container
+                h2.section-title.recommended__title Recommended
+                .l-grid
+                    article.product-card.recommended__item
+                        //- Контент картки 1
+                    article.product-card.recommended__item
+                        //- Контент картки 2
+                    article.product-card.recommended__item
+                        //- Контент картки 3
+
+        //- 3. Categories (асиметрична галерея 8+4 / 4+8)
+        section.categories#categories
+            .l-container
+                h2.section-title.categories__title Sound. Vision. It’s your pick.
+
+                article.category.category--wide.categories__item
+                    .l-grid
+                        .category__photo.category__photo--wide
+                        .category__photo.category__photo--narrow
+                    h3.category__title Portable speakers
+
+                article.category.category--narrow.categories__item
+                    .l-grid
+                        .category__photo.category__photo--narrow
+                        .category__photo.category__photo--wide
+                    h3.category__title Earphones
+
+                article.category.category--wide.categories__item
+                    .l-grid
+                        .category__photo.category__photo--wide
+                        .category__photo.category__photo--narrow
+                    h3.category__title Smart Home
+
+                .categories__action
+                    a.button(href="#") View all
+
+        //- 4. Повноширинний банер перед About (поза .l-container)
+        .banner
+
+        //- 5. Timeless / About (2 колонки тексту)
+        section.about#about
+            .l-container
+                .l-grid
+                    h2.section-title.about__title Timeless, for 50 years and counting
+                    p.about__text Bang & Olufsen is expanding its Recreated Classics Program with the launch of Beosound 9000c...
+
+        //- 6. Contact us (форма + контакти)
+        section.contacts#contacts
+            .l-container
+                h2.section-title.contacts__title Contact us
+                .l-grid
+                    form.contacts__form
+                        //- поля форми
+                    .contact-info.contacts__info
+                        //- телефон, email, адреса
