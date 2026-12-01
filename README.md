@@ -50,14 +50,15 @@
 3. `layout` формує каркас сторінки та колонки сітки (`0,1,0`).
 4. `modules` описують візуальний вигляд компонентів, перевизначаючи базові стилі (`0,1,0`).
 5. `state` підключається останнім, щоб класи станів (`.is-open`, `.is-hidden`) гарантовано перекривали стандартні стилі модулів за рахунок порядку в каскаді без використання `!important`.
+## Live Demo
+[Bang & Olufsen Landing Page](https://shyshkoruslana.github.io/landing-bang-olufsen/)
 
-## Quality Assurance (W3C Validator & PageSpeed Insights)
+## Quality Assurance
 
-### W3C HTML Validator (0 Errors)
-![W3C Validator](./screenshots/w3c-validator.png)
+### W3C HTML Validation (0 Errors)
+
 
 ### PageSpeed Insights — Mobile
-![PageSpeed Mobile](./screenshots/pagespeed-mobile.png)
+
 
 ### PageSpeed Insights — Desktop
-![PageSpeed Desktop](./screenshots/pagespeed-desktop.png)
