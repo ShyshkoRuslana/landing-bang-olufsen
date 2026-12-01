@@ -9,7 +9,7 @@
   }
 
   &__title {
-    margin-bottom: 48px;
+    margin-bottom: 44px;
 
     @include mq('tablet') {
       margin-bottom: 56px;
@@ -29,12 +29,17 @@
       margin-bottom: 0;
     }
   }
+  &__button, // або .form__button / .button усередині .contacts
+  .button {
+    margin-top: 8px; // підкрути на 6px–10px у DevTools, щоб помаранчева кнопка накрила білу
+  }
 
-  &__info {
-    grid-column: 1 / -1;
+  // 2. Опускаємо блок з телефоном, поштою та адресою вниз на ~6px
+  &__info { // обгортка блоку Phone / Email / Address
+    margin-top: 48px; // збільш на ~6px (наприклад, з 42px до 48px), щоб Phone, Email і Address опустилися на білий текст
 
-    @include mq('desktop') {
-      grid-column: 7 / 13;
+    @include mq('tablet') {
+      margin-top: 0;
     }
   }
 }

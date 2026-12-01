@@ -2,9 +2,16 @@
 
 .categories {
   padding-block: 64px;
+  padding-top: 0;
+  margin-top: -9px;
 
   @include mq('tablet') {
-    padding-block: 120px;
+    padding-top: 0;
+    padding-bottom: 120px;
+    margin-top: 0;
+  }
+  @include mq('desktop') {
+    padding-top: 15px; // Вирівнює заголовок Sound. Vision. It's your pick. по висоті білого макета
   }
 
   &__title {
@@ -29,6 +36,18 @@
     @include mq('tablet') {
       margin-top: 56px;
     }
+
+    .button,
+    a {
+      @include mq('tablet') {
+        width: 100%; // Кнопка View all на планшеті на всю ширину контейнера
+        max-width: 100%;
+      }
+
+      @include mq('desktop') {
+        width: 324px;
+      }
+    }
   }
 }
 
@@ -38,7 +57,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 0;
     overflow: hidden;
     background-color: #f8f8fa;
     border-radius: 4px;
@@ -48,17 +67,22 @@
       grid-column: span 3;
       aspect-ratio: auto;
       height: 184px;
-      padding: 20px;
     }
 
     @include mq('desktop') {
       grid-column: span 6;
-      height: 324px;
-      padding: 24px;
+      height: 348px;
+    }
+
+    picture {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
   }
 
   &__img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -67,10 +91,59 @@
     &:hover {
       transform: scale(1.03);
     }
+
+    // Мобільні масштаби (320px)
+    &[src*="category-speakers-1"] {
+      transform: translate(1px, 1px) scale(1.4);
+
+      @include mq('tablet') {
+        transform: scale(1);
+      }
+    }
+
+    &[src*="category-speakers-2"] {
+      transform: translate(-1px, -1px) scale(1.7);
+
+      @include mq('tablet') {
+        transform: scale(1);
+      }
+    }
+
+    &[src*="category-speakers-3"] {
+      transform: translate(0px, 1px) scale(1.6);
+
+      @include mq('tablet') {
+        transform: scale(1);
+      }
+    }
+
+    &[src*="category-speakers-4"] {
+      transform: translate(4px, 1px) scale(1.6);
+
+      @include mq('tablet') {
+        transform: scale(1);
+      }
+    }
+
+    &[src*="category-speakers-5"] {
+      transform: translate(-2px, 0px) scale(1.7);
+
+      @include mq('tablet') {
+        transform: scale(1);
+      }
+    }
+
+    &[src*="category-speakers-6"] {
+      transform: translate(0px, 0px) scale(1.57);
+
+      @include mq('tablet') {
+        transform: scale(1);
+      }
+    }
   }
 
   &__title {
-    margin: 16px 0 0;
+    margin-top: 16px;
     font-size: 18px;
     font-weight: 700;
     line-height: 1.4;

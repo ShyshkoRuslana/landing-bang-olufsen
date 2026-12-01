@@ -1,8 +1,6 @@
 @use '../abstracts' as *;
-
 .about {
-  padding-block: 64px;
-  background-color: $c-beige-bg;
+  padding-block: 48px; // було ~64px — зменш верхній відступ, щоб "Timeless, for 50..." став поверх білого
 
   @include mq('tablet') {
     padding-block: 120px;
@@ -10,30 +8,39 @@
 
   &__title {
     grid-column: 1 / -1;
-    margin-bottom: 24px;
+    margin-bottom: 24px; // відступ між заголовком і текстом на мобільному
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
 
     @include mq('tablet') {
-      grid-column: 1 / 4;
+      grid-column: span 3;
       margin-bottom: 0;
+      font-size: 40px;
     }
 
     @include mq('desktop') {
-      grid-column: 1 / 7;
+      grid-column: span 6;
+      font-size: 48px;
     }
   }
 
   &__text {
     grid-column: 1 / -1;
+    max-width: 274px;
     margin: 0;
     font-size: 16px;
+    font-weight: 400;
     line-height: 1.4;
+    letter-spacing: 0.01em;
 
     @include mq('tablet') {
-      grid-column: 4 / 7;
+      grid-column: span 3;
+      max-width: none;
     }
 
     @include mq('desktop') {
-      grid-column: 7 / 13;
+      grid-column: 8 / 13;
     }
   }
 }
