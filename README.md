@@ -106,23 +106,23 @@ npm run images
 ## Pixel Perfect та адаптивність
 
 ### Mobile
-![Pixel Perfect Mobile](assets/screenshots/pixel-perfect-mobile.png)
+![Pixel Perfect Mobile](./src/assets/screenshots/pixel-perfect-mobile.png)
 
 ### Tablet
-![Pixel Perfect Tablet](assets/screenshots/pixel-perfect-tablet.png)
+![Pixel Perfect Tablet](./src/assets/screenshots/pixel-perfect-tablet.png)
 
 ### Desktop
-![Pixel Perfect Desktop](assets/screenshots/pixel-perfect-desktop.png)
+![Pixel Perfect Desktop](./src/assets/screenshots/pixel-perfect-desktop.png)
 
 ---
 
 ## Quality Assurance
 
 ### W3C HTML Validation (0 Errors)
-![W3C Validator](assets/screenshots/w3c.png)
+![W3C Validator](./src/assets/screenshots/w3c.png)
 
 ### PageSpeed Insights — Mobile
-![PageSpeed Mobile](assets/screenshots/pagespeed-mobile.png)
+![PageSpeed Mobile](./src/assets/screenshots/pagespeed-mobile.png)
 
 ### PageSpeed Insights — Desktop
-![PageSpeed Desktop](assets/screenshots/pagespeed-desktop.png)
+![PageSpeed Desktop](./src/assets/screenshots/pagespeed-desktop.png)
