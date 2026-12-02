@@ -1,3 +1,38 @@
+# Bang & Olufsen — Landing Page
+
+- **Варіант:** №1
+- **Макет (Figma):** [Bang & Olufsen](https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6818-740&t=WG31o4vuNc0Rf6bl-0)
+- **Live Demo (GitHub Pages):** [https://shyshkoruslana.github.io/landing-bang-olufsen/](https://shyshkoruslana.github.io/landing-bang-olufsen/)
+
+---
+
+## Команди запуску та розробки
+
+```bash
+# Встановлення залежностей
+npm install
+
+# Запуск локального сервера для розробки
+npm run dev
+
+# Збірка проєкту для продакшену (у папку dist/)
+npm run build
+
+# Локальний попередній перегляд зібраного проєкту
+npm run preview
+
+# Перевірка коду лінтерами
+npm run lint
+
+# Автоматичне форматування коду
+npm run format
+
+# Оптимізація зображень (конвертація у WebP)
+npm run images
+```
+
+---
+
 ## БЕМ-декомпозиція лендінгу Bang & Olufsen
 
 ### Службові та загальні блоки
@@ -27,7 +62,10 @@
 - `form` — форма відправки повідомлення (`form__field`, `form__button`).
 - `field` — текстове поле або `textarea` (`field--textarea`).
 - `contact-info` — блок із контактними даними: телефон, email, адреса (`contact-info__item`, `contact-info__label`, `contact-info__value`).
-- ## Архітектура стилів (BEM + SMACSS)
+
+---
+
+## Архітектура стилів (BEM + SMACSS)
 
 ### Структура директорії `src/styles/`
 - `abstracts/` — SCSS-змінні, функції та міксини (не компілюються у CSS).
@@ -51,28 +89,40 @@
 4. `modules` описують візуальний вигляд компонентів, перевизначаючи базові стилі (`0,1,0`).
 5. `state` підключається останнім, щоб класи станів (`.is-open`, `.is-hidden`) гарантовано перекривали стандартні стилі модулів за рахунок порядку в каскаді без використання `!important`.
 
+---
+
+## Параметри сітки та її реалізація
+
+Адаптивна сітка реалізована на **CSS Grid** через клас `.l-grid` та SCSS-міксини брейкпоінтів із підходом **Mobile First**:
+
+| Пристрій | Брейкпоінт | Кількість колонок | Міжколонковий відступ (`column-gap`) | Бічні поля контейнера (`padding-inline`) | Макс. ширина контенту |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **Mobile** | `< 744px` | `2` колонки (`1fr`) | `20px` | `20px` | `100%` |
+| **Tablet** | `>= 744px` | `6` колонок (`1fr`) | `24px` | `72px` | `100%` |
+| **Desktop** | `>= 1260px` | `12` колонок (`1fr`) | `24px` | `120px` | `1020px` (`max-width: 1260px`) |
+
+---
 
 ## Pixel Perfect та адаптивність
 
 ### Mobile
-![Pixel Perfect Mobile](./screenshots/pixel-perfect-mobile.png)
+![Pixel Perfect Mobile](assets/screenshots/pixel-perfect-mobile.png)
 
 ### Tablet
-![Pixel Perfect Tablet](./screenshots/pixel-perfect-tablet.png)
+![Pixel Perfect Tablet](assets/screenshots/pixel-perfect-tablet.png)
 
 ### Desktop
-![Pixel Perfect Desktop](./screenshots/pixel-perfect-desktop.png)
-## Live Demo
-[Bang & Olufsen Landing Page](https://shyshkoruslana.github.io/landing-bang-olufsen/)
+![Pixel Perfect Desktop](assets/screenshots/pixel-perfect-desktop.png)
+
+---
 
 ## Quality Assurance
 
-
 ### W3C HTML Validation (0 Errors)
-![W3C Validator](./screenshots/w3c.png)
+![W3C Validator](assets/screenshots/w3c.png)
 
 ### PageSpeed Insights — Mobile
-![PageSpeed Mobile](./screenshots/pagespeed-mobile.png)
+![PageSpeed Mobile](assets/screenshots/pagespeed-mobile.png)
 
 ### PageSpeed Insights — Desktop
-![PageSpeed Desktop](./screenshots/pagespeed-desktop.png)
+![PageSpeed Desktop](assets/screenshots/pagespeed-desktop.png)
